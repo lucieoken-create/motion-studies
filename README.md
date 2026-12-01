@@ -164,6 +164,18 @@ Cards stand in a row like a file drawer seen from the side. Run your pointer alo
 
 [Open it live](https://lucieoken-create.github.io/motion-studies/card-file/) · [Code](card-file/index.html)
 
+### 14 · Orbit
+
+`Scroll` `Pointer`
+
+Ten pictures circle a headline, drifting slowly on their own. Scrolling turns the ring exactly once around, then the page moves on. Rest your pointer on a picture and the ring holds still while that one steps forward and its caption appears in the middle.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Orbit, neutral theme](previews/orbit-neutral.gif) | ![Orbit, hijinx theme](previews/orbit-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/orbit/) · [Code](orbit/index.html)
+
 ## Use one in your project
 
 1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`).
@@ -220,7 +232,7 @@ Corner bounce is the simplest of all: one ordinary page element with a position 
 
 ## Credits
 
-Gradient curtain (11), section stack (12) and card file (13) are takes on common web patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
+Gradient curtain (11), section stack (12), card file (13) and orbit (14) are takes on common web patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
 
 Still life (10) is traced from two 17th-century paintings in the Rijksmuseum, both in the public domain: Jan Davidsz. de Heem's *Still Life with Flowers in a Glass Vase*, and Willem van de Velde the Younger's *A Ship on the High Seas Caught by a Squall*, known as *The Gust*.
 
@@ -230,4 +242,4 @@ Cell fill (07) was inspired by Spotify's [Spreadbeats](https://ads.spotify.com/s
 
 Studies 03 to 06 started from pieces on [brik.space](https://brik.space) and were rebuilt from scratch with different motion, color and code: [Le Parc - Visual Blueprint](https://brik.space/tools/remix-of-visual-blueprint-studio-mpzo7ppa) and [Liquid Rainbow Topography Hero](https://brik.space/tools/liquid-topography-hero-remix-remix-mpzo70fv) by Maya Netzer, [type for fun 04](https://brik.space/tools/remix-of-remix-of-cascade-type-msfywfiu) by Clueless studio, and [BLB](https://brik.space/tools/thresholded-fluid-blo-mo8z7jxh) by Or Yogev.
 
-Made by Lucie Oken of [hijinx](https://hijinx.studio), a creative AI enablement studio. The marble bust and the ASCII disco ball in the hijinx theme are Lucie's own and are included under the same license. MIT licensed: use these anywhere, including client work, and keep the license notice.
+Made by Lucie Oken of [hijinx](https://hijinx.studio), a creative AI enablement studio. The photos in orbit, the marble bust and the ASCII disco ball in the hijinx theme are Lucie's own and are included under the same license. MIT licensed: use these anywhere, including client work, and keep the license notice.

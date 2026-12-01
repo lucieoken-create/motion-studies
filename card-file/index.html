@@ -140,6 +140,7 @@
     ['line-visualizer', 'Line visualizer'], ['still-life', 'Still life'], ['gradient-curtain', 'Gradient curtain'], ['section-stack', 'Section stack']];
   const TURN = 56;                               // how far the cards are turned away from you, in degrees
   const LIFT = .46;                              // how far a card lifts out as the pointer passes, as a share of its height
+  const EASE = .13;                              // how quickly cards follow: lower = slower and more syrupy
   const REST = 0, PHASES = [[0, '']];            // scroll is not used here, so there is nothing to time
 
   const file = document.getElementById('file'), info = document.getElementById('info');
@@ -186,10 +187,12 @@
     cards.forEach((c, i) => {
       // where this card wants to be
       const near = hover < 0 || open >= 0 ? 0 : Math.exp(-Math.pow(i - hover, 2) / 1.1);   // 1 on the card under the pointer, falling off over its neighbors
-      let to = { x: x0 + i * step, y: y0 - near * ch * LIFT, z: -i * deep, turn: TURN - near * 14, size: 1, fade: open >= 0 ? .3 : 1 };
+      // a lifted card turns a little toward you. turning alone would swing it through the cards beside it,
+      // so it also comes forward by enough to clear them
+      let to = { x: x0 + i * step, y: y0 - near * ch * LIFT, z: -i * deep + near * step * 1.5, turn: TURN - near * 14, size: 1, fade: open >= 0 ? .3 : 1 };
       if (i === open) to = { x: W / 2 - cw * big / 2, y: H * .45 - ch * big / 2 + ch * (big - 1) / 2, z: 260, turn: 0, size: big, fade: 1 };
       // ease toward it
-      const k = reduce || !c.placed ? 1 : .14; c.placed = true;
+      const k = reduce || !c.placed ? 1 : EASE; c.placed = true;
       for (const key in to) c[key] += (to[key] - c[key]) * k;
       c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, ${c.z}px) rotateY(${c.turn}deg) scale(${c.size})`;
       c.el.style.opacity = c.fade;
