@@ -1,6 +1,6 @@
 ---
 name: motion-studies
-description: Add a scroll-driven motion study (card unfold, card flip, stripe swell, type cascade, fluid blobs, ribbon twist, cell fill, corner bounce, line visualizer, still life) to a web page and restyle it to the project's brand. Use when someone asks for one of these animations by name, wants a scroll animation that reveals an image or card, or wants a moving hero background.
+description: Add a scroll-driven motion study (card unfold, card flip, stripe swell, type cascade, fluid blobs, ribbon twist, cell fill, corner bounce, line visualizer, still life, gradient curtain, section stack, card file, orbit) to a web page and restyle it to the project's brand. Use when someone asks for one of these animations by name, wants a scroll animation that reveals an image or card, or wants a moving hero background.
 ---
 
 # motion-studies
@@ -18,9 +18,13 @@ Each study in this repo is one self-contained HTML file: a sticky stage inside a
 | Cell fill | `cell-fill/index.html` | A fixed spreadsheet grid animates through cell colors alone; one cell follows the pointer |
 | Corner bounce | `corner-bounce/index.html` | An icon, word or image bounces around the stage, changing color at each edge; swiping nudges it |
 | Still life | `still-life/index.html` (+ `flowers.js`, `ship.js`) | A picture traced into flat outlined pieces parts into its subjects, then into pieces; the pointer leans the scene. Two pictures, switchable |
+| Gradient curtain | `gradient-curtain/index.html` | A dark curtain with a soft curved edge of color covers one section and uncovers the next on scroll; two edge styles |
+| Section stack | `section-stack/index.html` | Page sections stick and stack like index cards (CSS `position: sticky`), each shrinking slightly as it is covered |
+| Card file | `card-file/index.html` | A row of cards turned side-on in 3D; the one under the pointer lifts, a click pulls it out to full size. Cards are listed in `CARDS`; pictures come from `previews/stills/` |
+| Orbit | `orbit/index.html` | A ring of pictures circles a headline; scroll turns it once, hovering a picture pauses the ring and shows its caption. Pictures are listed in `THINGS` and live in `assets/orbit/` |
 | Line visualizer | `line-visualizer/index.html` | Three glowing-line presets (beams of light, swirling ribbons, a burst of sparks); scroll switches preset, the pointer is the focus |
 
-The two card studies move DOM elements with CSS transforms and only change when the page scrolls. The other five draw on a `<canvas>`: `draw(p, t)` takes scroll progress `p` (0 to 1) and the time `t` in seconds, so they keep drifting between scrolls. Type cascade, cell fill and corner bounce ignore `p`: their sections are one screen tall, and they only play and react to the pointer.
+The two card studies move DOM elements with CSS transforms and only change when the page scrolls. The other five draw on a `<canvas>`: `draw(p, t)` takes scroll progress `p` (0 to 1) and the time `t` in seconds, so they keep drifting between scrolls. Type cascade, cell fill, corner bounce and card file ignore `p`: their sections are one screen tall, and they only play and react to the pointer.
 
 ## Adding a study to a project
 

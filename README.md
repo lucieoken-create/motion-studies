@@ -128,6 +128,54 @@ To use your own picture, trace it with [`tools/trace.py`](tools/trace.py). See [
 
 [Open it live](https://lucieoken-create.github.io/motion-studies/still-life/) · [Code](still-life/index.html)
 
+### 11 · Gradient curtain
+
+`Scroll`
+
+A transition between page sections. Scrolling draws a dark curtain up over one section and lifts it off the next. Its edge is a soft curve of color, with the middle running ahead on the way in and hanging back on the way out. Two edges to switch between: a blurred hill, and a horizon with bands of color.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Gradient curtain, neutral theme](previews/gradient-curtain-neutral.gif) | ![Gradient curtain, hijinx theme](previews/gradient-curtain-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/gradient-curtain/) · [Code](gradient-curtain/index.html)
+
+### 12 · Section stack
+
+`Scroll`
+
+Each page section slides up and lands on top of the last, so scrolling feels like dealing index cards onto a pile. The card underneath shrinks back and dims a little as it is covered. The stacking itself is one line of CSS; the script only adds the shrink.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Section stack, neutral theme](previews/section-stack-neutral.gif) | ![Section stack, hijinx theme](previews/section-stack-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/section-stack/) · [Code](section-stack/index.html)
+
+### 13 · Card file
+
+`Pointer`
+
+Cards stand in a row like a file drawer seen from the side. Run your pointer along them and each lifts out as you pass; click one to pull it out and look, and again to put it back. It works from the keyboard too: tab to a card, press Enter. The cards here are the studies in this collection, so it doubles as an index. No scroll.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Card file, neutral theme](previews/card-file-neutral.gif) | ![Card file, hijinx theme](previews/card-file-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/card-file/) · [Code](card-file/index.html)
+
+### 14 · Orbit
+
+`Scroll` `Pointer`
+
+Ten pictures circle a headline, drifting slowly on their own. Scrolling turns the ring exactly once around, then the page moves on. Rest your pointer on a picture and the ring holds still while that one steps forward and its caption appears in the middle.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Orbit, neutral theme](previews/orbit-neutral.gif) | ![Orbit, hijinx theme](previews/orbit-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/orbit/) · [Code](orbit/index.html)
+
 ## Use one in your project
 
 1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`).
@@ -184,6 +232,8 @@ Corner bounce is the simplest of all: one ordinary page element with a position 
 
 ## Credits
 
+Gradient curtain (11), section stack (12), card file (13) and orbit (14) are takes on common web patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
+
 Still life (10) is traced from two 17th-century paintings in the Rijksmuseum, both in the public domain: Jan Davidsz. de Heem's *Still Life with Flowers in a Glass Vase*, and Willem van de Velde the Younger's *A Ship on the High Seas Caught by a Squall*, known as *The Gust*.
 
 Corner bounce (08) is a take on the bouncing DVD logo screensaver, and line visualizer (09) on the classic iTunes visualizer. Both are built from scratch.
@@ -192,4 +242,4 @@ Cell fill (07) was inspired by Spotify's [Spreadbeats](https://ads.spotify.com/s
 
 Studies 03 to 06 started from pieces on [brik.space](https://brik.space) and were rebuilt from scratch with different motion, color and code: [Le Parc - Visual Blueprint](https://brik.space/tools/remix-of-visual-blueprint-studio-mpzo7ppa) and [Liquid Rainbow Topography Hero](https://brik.space/tools/liquid-topography-hero-remix-remix-mpzo70fv) by Maya Netzer, [type for fun 04](https://brik.space/tools/remix-of-remix-of-cascade-type-msfywfiu) by Clueless studio, and [BLB](https://brik.space/tools/thresholded-fluid-blo-mo8z7jxh) by Or Yogev.
 
-Made by Lucie Oken of [hijinx](https://hijinx.studio), a creative AI enablement studio. The marble bust and the ASCII disco ball in the hijinx theme are Lucie's own and are included under the same license. MIT licensed: use these anywhere, including client work, and keep the license notice.
+Made by Lucie Oken of [hijinx](https://hijinx.studio), a creative AI enablement studio. The photos in orbit, the marble bust and the ASCII disco ball in the hijinx theme are Lucie's own and are included under the same license. MIT licensed: use these anywhere, including client work, and keep the license notice.

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hijinx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient curtain · motion-studies</title>
+<style>
+  /* ---------- themes: change these variables to restyle the study ---------- */
+  :root, [data-theme="neutral"] {
+    --bg: #F4F4F1; --ink: #18181B; --surface: #E2E2DD; --accent: #CFCFC8; --accent-2: #E9E9E4;
+    --muted: #5F5F66; --dark: #111113; --border: rgba(24,24,27,.14); --border-strong: rgba(24,24,27,.3);
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="hijinx"] {
+    --bg: #F7F8F6; --ink: #52489C; --surface: #D4DCEF; --accent: #E5E460; --accent-2: #F8E49B;
+    --muted: #625C94; --dark: #242038; --border: rgba(82,72,156,.18); --border-strong: rgba(82,72,156,.35);
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .label { font: 400 11px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .top a { color: var(--ink); text-decoration: none; }
+  .top .links { display: flex; align-items: center; gap: 20px; }
+  .top .links a:hover { color: var(--ink); }
+  .theme-btn { font: 400 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--border-strong); padding: 8px 12px; cursor: pointer; }
+  .theme-btn:hover { border-color: var(--ink); }
+
+  .intro { padding: 128px 0 96px; display: grid; gap: 24px; max-width: 760px; }
+  .eyebrow { font: 400 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(44px, 6vw, 80px)/1.02 var(--font-display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+  .lead { font-size: 21px; line-height: 1.55; margin: 0; max-width: 58ch; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  /* square tags that say what drives the motion */
+  .tag { font: 400 10px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--border-strong); padding: 5px 7px; white-space: nowrap; }
+  .tag.pointer { background: var(--accent); border-color: var(--accent); }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 400 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .pick { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink); background: none; border: 1px solid var(--border-strong); padding: 8px 12px; cursor: pointer; }
+  .pick[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  /* ---------- the study ---------- */
+  .study { position: relative; height: 420vh; }             /* scroll length: taller = slower */
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .meter { position: absolute; right: 32px; bottom: 32px; display: flex; gap: 16px; align-items: center; background: var(--bg); padding: 8px 12px; border: 1px solid var(--border-strong); }
+  .meter .bar { width: 120px; height: 1px; background: var(--border-strong); position: relative; }
+  .meter .bar i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--ink); width: 0; }
+  .scene { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; padding: 0 24px; pointer-events: none; }
+  .scene h2 { font: 500 clamp(36px, 6vw, 84px)/1.02 var(--font-display); letter-spacing: -.025em; margin: 0; }
+  .scene p { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; color: var(--muted); }
+  .scene.night { color: var(--bg); } .scene.night p { color: var(--surface); }
+
+  .foot { display: flex; justify-content: space-between; padding: 24px 0 48px; border-top: 1px solid var(--border); margin-top: 96px; }
+  .foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+  @media (max-width: 760px) { .wrap { padding: 0 24px; } .meter { display: none; } .top .links a { display: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="label" href="../">← motion-studies</a>
+      <div class="links"><a class="label" href="https://hijinx.studio">hijinx.studio ↗</a><a class="label" href="https://github.com/lucieoken-create/motion-studies">GitHub ↗</a>
+        <button class="theme-btn" id="themeBtn">Theme: hijinx</button>
+      </div>
+    </header>
+    <section class="intro">
+      <div class="meta"><span class="eyebrow">Motion study · gradient curtain</span><span class="tag">Scroll</span></div>
+      <h1>A curtain between sections</h1>
+      <p class="lead">Scrolling draws a dark curtain up over one section and lifts it off the next. Its edge is a soft curve of color, with the middle running ahead on the way in and hanging back on the way out. Two edges to try: a hill and a horizon.</p>
+      <div class="picks">
+        <span>Edge</span>
+        <button class="pick" data-edge="hill" aria-pressed="true">Hill</button>
+        <button class="pick" data-edge="horizon" aria-pressed="false">Horizon</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="study" id="study">
+    <div class="stage" id="stage">
+      <div class="scene" id="sceneA"><h2>Before</h2><p>The first section, in daylight.</p></div>
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div class="scene night" id="sceneB"><h2>Between</h2><p>The curtain is the section, for a moment.</p></div>
+      <div class="scene" id="sceneC"><h2>After</h2><p>The next section, revealed.</p></div>
+      <div class="meter" aria-hidden="true"><span class="label" id="phase"></span><span class="bar"><i id="bar"></i></span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="foot">
+      <span class="label">Made by Lucie Oken · <a href="https://hijinx.studio">hijinx.studio</a></span>
+      <span class="label"><a href="https://github.com/lucieoken-create/motion-studies">GitHub ↗</a> · MIT license</span>
+    </footer>
+  </div>
+
+<script>
+/* theme toggle. hijinx is the default: add #neutral to the URL to open in the neutral theme */
+(() => {
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const fonts = () => { if (document.getElementById('hjFonts')) return;
+    const l = document.createElement('link'); l.id = 'hjFonts'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=IBM+Plex+Sans:wght@400;500&family=Space+Mono&display=swap';
+    document.head.appendChild(l); };
+  const set = t => { root.dataset.theme = t; btn.textContent = 'Theme: ' + t; if (t === 'hijinx') fonts();
+    document.dispatchEvent(new CustomEvent('themechange', { detail: t })); };
+  set(location.hash === '#neutral' ? 'neutral' : 'hijinx');
+  addEventListener('hashchange', () => set(location.hash === '#neutral' ? 'neutral' : 'hijinx'));
+  btn.addEventListener('click', () => set(root.dataset.theme === 'hijinx' ? 'neutral' : 'hijinx'));
+})();
+
+/* the study */
+(() => {
+  const root = document.documentElement;
+  const section = document.getElementById('study'), stage = document.getElementById('stage');
+  const canvas = document.getElementById('canvas'), ctx = canvas && canvas.getContext('2d');
+  const bar = document.getElementById('bar'), phase = document.getElementById('phase');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (p, a, b) => clamp((p - a) / (b - a));                    // a slice of scroll progress, as 0..1
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;     // ease in-out cubic
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = rgb(a), B = rgb(b);                // blend two hex colors
+    return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+
+  // colors and fonts are read from the theme variables, so a new theme restyles the drawing too
+  const C = {};
+  const readTheme = () => { const s = getComputedStyle(root);
+    for (const n of ['bg', 'ink', 'surface', 'accent', 'accent-2', 'dark', 'font-display', 'font-mono']) C[n] = s.getPropertyValue('--' + n).trim(); };
+
+  let W, H;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+
+  const REST = .5;                               // the still frame shown when motion is turned off: the curtain fully drawn
+  const PHASES = [[0, 'Before'], [.08, 'Rising'], [.42, 'Drawn'], [.58, 'Lifting'], [.92, 'After']];
+  const STRIP = 3;                               // the curtain is drawn in upright strips this many pixels wide
+
+  // the two edges. shape = how far ahead the edge runs at each point across the stage (0 at the sides, 1 in the middle).
+  // glow = how tall the band of color along the edge is.  stops = that band's colors, from the outside in.
+  const EDGES = {
+    hill:    { shape: u => Math.exp(-u * u * 7), lead: .5, glow: .3, swell: true,
+               stops: () => [[0, C.dark + '00'], [.55, mix(C.ink, C.dark, .25)], [1, C.dark]] },
+    horizon: { shape: u => 1 - u * u, lead: .26, glow: .2, swell: false,
+               stops: () => [[0, C['accent-2'] + '00'], [.3, C['accent-2']], [.66, C.accent], [.9, C.surface], [.93, C.dark], [1, C.dark]] },
+  };
+  let edge = EDGES.hill;
+  document.querySelectorAll('.pick[data-edge]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pick[data-edge]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    edge = EDGES[b.dataset.edge]; still(); }));
+  const scenes = ['sceneA', 'sceneB', 'sceneC'].map(id => document.getElementById(id));
+
+  function draw(p, t) {
+    // timing: change these ranges to retime the study
+    const rise = ease(seg(p, .08, .42));                // the curtain comes up from the bottom
+    const lift = ease(seg(p, .58, .92));                // and leaves off the top
+    scenes[0].style.opacity = 1 - seg(p, .22, .34); scenes[1].style.opacity = seg(p, .34, .44) * (1 - seg(p, .56, .66)); scenes[2].style.opacity = seg(p, .7, .84);
+
+    const lead = H * edge.lead, glow = H * edge.glow, breathe = 1 + .05 * Math.sin(t * .8);
+    // how far the middle runs ahead. the hill swells mid-way and flattens at each end; the horizon keeps its curve
+    const ahead = q => lead * breathe * (edge.swell ? Math.sin(Math.PI * q) : 1);
+    ctx.clearRect(0, 0, W, H);
+    for (let x = 0; x < W; x += STRIP) {
+      const s = edge.shape((x + STRIP / 2 - W / 2) / (W / 2));
+      // the curtain's upper edge at this point across the stage: it starts below the stage and ends above it, the middle ahead
+      const top = H + glow + lead - rise * (H + glow + 2 * lead) - ahead(rise) * s;
+      // and its lower edge, which follows later with the middle hanging back
+      const bottom = Math.max(top, H + glow - lift * (H + 2 * glow + lead) + ahead(lift) * s);
+      const band = (from, to) => { const g = ctx.createLinearGradient(0, from, 0, to);
+        for (const [at, color] of edge.stops()) g.addColorStop(at, color); return g; };
+      ctx.fillStyle = band(top - glow, top); ctx.fillRect(x, top - glow, STRIP, glow + 1);                  // glow above
+      ctx.fillStyle = C.dark; ctx.fillRect(x, top, STRIP, bottom - top);                                    // the curtain itself
+      if (lift) { ctx.fillStyle = band(bottom + glow, bottom); ctx.fillRect(x, bottom - 1, STRIP, glow + 1); }   // glow below
+    }
+  }
+
+
+  function frame(now) {
+    const r = section.getBoundingClientRect();
+    if (reduce || (r.bottom > 0 && r.top < innerHeight)) {               // only redraw while the study is on screen
+      const span = r.height - innerHeight;                               // how much scrolling the study takes
+      const p = reduce ? REST : span > 0 ? clamp(-r.top / span) : 0;
+      draw(p, reduce ? 0 : now / 1000);                                  // p = scroll progress, second value = seconds
+      bar.style.width = (p * 100) + '%';
+      phase.textContent = PHASES.filter(s => p >= s[0]).pop()[1];
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  const still = () => { if (reduce) frame(0); };                         // reduced motion: one finished frame, redrawn only when needed
+  readTheme(); size(); requestAnimationFrame(frame);
+  addEventListener('resize', () => { size(); still(); });
+  document.addEventListener('themechange', () => { readTheme(); still(); });
+  if (document.fonts) document.fonts.addEventListener('loadingdone', still);
+})();
+</script>
+</body>
+</html>
