@@ -128,6 +128,30 @@ To use your own picture, trace it with [`tools/trace.py`](tools/trace.py). See [
 
 [Open it live](https://lucieoken-create.github.io/motion-studies/still-life/) · [Code](still-life/index.html)
 
+### 11 · Gradient curtain
+
+`Scroll`
+
+A transition between page sections. Scrolling draws a dark curtain up over one section and lifts it off the next. Its edge is a soft curve of color, with the middle running ahead on the way in and hanging back on the way out. Two edges to switch between: a blurred hill, and a horizon with bands of color.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Gradient curtain, neutral theme](previews/gradient-curtain-neutral.gif) | ![Gradient curtain, hijinx theme](previews/gradient-curtain-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/gradient-curtain/) · [Code](gradient-curtain/index.html)
+
+### 12 · Section stack
+
+`Scroll`
+
+Each page section slides up and lands on top of the last, so scrolling feels like dealing index cards onto a pile. The card underneath shrinks back and dims a little as it is covered. The stacking itself is one line of CSS; the script only adds the shrink.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Section stack, neutral theme](previews/section-stack-neutral.gif) | ![Section stack, hijinx theme](previews/section-stack-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/section-stack/) · [Code](section-stack/index.html)
+
 ## Use one in your project
 
 1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`).
@@ -183,6 +207,8 @@ Still life keeps each picture in its own file (`flowers.js`, `ship.js`): each pi
 Corner bounce is the simplest of all: one ordinary page element with a position and a speed, turned around whenever it reaches an edge.
 
 ## Credits
+
+Gradient curtain (11) and section stack (12) are takes on common section-transition patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
 
 Still life (10) is traced from two 17th-century paintings in the Rijksmuseum, both in the public domain: Jan Davidsz. de Heem's *Still Life with Flowers in a Glass Vase*, and Willem van de Velde the Younger's *A Ship on the High Seas Caught by a Squall*, known as *The Gust*.
 
