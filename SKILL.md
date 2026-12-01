@@ -19,7 +19,7 @@ Each study in this repo is one self-contained HTML file: a sticky stage inside a
 | Corner bounce | `corner-bounce/index.html` | An icon, word or image bounces around the stage, changing color at each edge; swiping nudges it |
 | Still life | `still-life/index.html` (+ `flowers.js`, `ship.js`) | A picture traced into flat outlined pieces parts into its subjects, then into pieces; the pointer leans the scene. Two pictures, switchable |
 | Gradient curtain | `gradient-curtain/index.html` | A dark curtain with a soft curved edge of color covers one section and uncovers the next on scroll; two edge styles |
-| Section stack | `section-stack/index.html` | Page sections as bordered, tabbed index cards that pile up on scroll, each a step lower (CSS `position: sticky` only, no motion code) |
+| Section stack | `section-stack/index.html` | Full-screen page sections that slide up over each other (CSS `position: sticky`); the covered one shrinks, dims and sits on a dark backdrop, so sections feel like cards being shuffled |
 | Card file | `card-file/index.html` | A row of cards turned side-on, laid out as flat layers so none can pass through another; the one under the pointer slides up, a click pulls it out to full size. Cards are listed in `CARDS`; pictures come from `previews/stills/` |
 | Orbit | `orbit/index.html` | A ring of pictures circles a headline; scroll turns it once, hovering a picture pauses the ring and shows its caption. Pictures are listed in `THINGS` and live in `assets/orbit/` |
 | Line visualizer | `line-visualizer/index.html` | Three glowing-line presets (beams of light, swirling ribbons, a burst of sparks); scroll switches preset, the pointer is the focus |

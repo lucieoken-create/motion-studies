@@ -144,7 +144,7 @@ A transition between page sections. Scrolling draws a dark curtain up over one s
 
 `Scroll`
 
-Each section of the page is an index card, with a border on every edge, ruled lines and a tab. As you scroll, the next card slides up and lands on the pile a step lower than the last, so every tab stays in view. There is no motion code at all: the stylesheet does it with `position: sticky`.
+Four full-screen sections of a page, each a different color. As you scroll, the next section slides up over the current one, and the one being covered drops back: it shrinks a little, dims and shows the dark behind it, like a card going to the bottom of the pile. Scroll back up and it comes forward again. The stacking is the stylesheet's `position: sticky`; a few lines of script do the drop-back.
 
 | Neutral | hijinx theme (default) |
 | --- | --- |
