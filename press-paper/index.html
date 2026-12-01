@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hijinx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Press paper · motion-studies</title>
+<style>
+  /* ---------- themes: change these variables to restyle the study ---------- */
+  :root, [data-theme="neutral"] {
+    --bg: #F4F4F1; --ink: #18181B; --surface: #E2E2DD; --accent: #CFCFC8; --accent-2: #E9E9E4;
+    --muted: #5F5F66; --dark: #111113; --border: rgba(24,24,27,.14); --border-strong: rgba(24,24,27,.3);
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  [data-theme="hijinx"] {
+    --bg: #F7F8F6; --ink: #52489C; --surface: #D4DCEF; --accent: #E5E460; --accent-2: #F8E49B;
+    --muted: #625C94; --dark: #242038; --border: rgba(82,72,156,.18); --border-strong: rgba(82,72,156,.35);
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+    --font-mono: "Space Mono", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .label { font: 400 11px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .top a { color: var(--ink); text-decoration: none; }
+  .top .links { display: flex; align-items: center; gap: 20px; }
+  .top .links a:hover { color: var(--ink); }
+  .theme-btn { font: 400 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--border-strong); padding: 8px 12px; cursor: pointer; }
+  .theme-btn:hover { border-color: var(--ink); }
+
+  .intro { padding: 128px 0 96px; display: grid; gap: 24px; max-width: 760px; }
+  .eyebrow { font: 400 12px/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(44px, 6vw, 80px)/1.02 var(--font-display); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+  .lead { font-size: 21px; line-height: 1.55; margin: 0; max-width: 58ch; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  /* square tags that say what drives the motion */
+  .tag { font: 400 10px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--border-strong); padding: 5px 7px; white-space: nowrap; }
+  .tag.pointer { background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- the study ---------- */
+  .study { position: relative; height: 420vh; }             /* scroll length: taller = slower */
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--surface); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .meter { position: absolute; right: 32px; bottom: 32px; display: flex; gap: 16px; align-items: center; background: var(--bg); padding: 8px 12px; border: 1px solid var(--border-strong); }
+  .meter .bar { width: 120px; height: 1px; background: var(--border-strong); position: relative; }
+  .meter .bar i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--ink); width: 0; }
+  /* this study does not use scroll: it is one screen tall and just plays */
+  .study { height: 100vh; }
+  .meter { display: none; }
+  .hint { position: absolute; left: 32px; bottom: 32px; transition: opacity .6s; }
+  .hint.gone { opacity: 0; }
+
+  .foot { display: flex; justify-content: space-between; padding: 24px 0 48px; border-top: 1px solid var(--border); margin-top: 96px; }
+  .foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+  @media (max-width: 760px) { .wrap { padding: 0 24px; } .meter { display: none; } .top .links a { display: none; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="label" href="../">← motion-studies</a>
+      <div class="links"><a class="label" href="https://hijinx.studio">hijinx.studio ↗</a><a class="label" href="https://github.com/lucieoken-create/motion-studies">GitHub ↗</a>
+        <button class="theme-btn" id="themeBtn">Theme: hijinx</button>
+      </div>
+    </header>
+    <section class="intro">
+      <div class="meta"><span class="eyebrow">Motion study · press paper</span><span class="tag pointer">Pointer</span></div>
+      <h1>A picture pressed into the page</h1>
+      <p class="lead">The page looks like blank paper. Move your pointer and an old engraving rises out of it, as if pressed through from behind, then sinks back once you move on.</p>
+    </section>
+  </div>
+
+  <section class="study" id="study">
+    <div class="stage" id="stage">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <span class="label hint" id="hint">Move your pointer across the paper</span>
+      <div class="meter" aria-hidden="true"><span class="label" id="phase"></span><span class="bar"><i id="bar"></i></span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="foot">
+      <span class="label">Made by Lucie Oken · <a href="https://hijinx.studio">hijinx.studio</a></span>
+      <span class="label"><a href="https://github.com/lucieoken-create/motion-studies">GitHub ↗</a> · MIT license</span>
+    </footer>
+  </div>
+
+<script>
+/* theme toggle. hijinx is the default: add #neutral to the URL to open in the neutral theme */
+(() => {
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  const fonts = () => { if (document.getElementById('hjFonts')) return;
+    const l = document.createElement('link'); l.id = 'hjFonts'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=IBM+Plex+Sans:wght@400;500&family=Space+Mono&display=swap';
+    document.head.appendChild(l); };
+  const set = t => { root.dataset.theme = t; btn.textContent = 'Theme: ' + t; if (t === 'hijinx') fonts();
+    document.dispatchEvent(new CustomEvent('themechange', { detail: t })); };
+  set(location.hash === '#neutral' ? 'neutral' : 'hijinx');
+  addEventListener('hashchange', () => set(location.hash === '#neutral' ? 'neutral' : 'hijinx'));
+  btn.addEventListener('click', () => set(root.dataset.theme === 'hijinx' ? 'neutral' : 'hijinx'));
+})();
+
+/* the study */
+(() => {
+  const root = document.documentElement;
+  const section = document.getElementById('study'), stage = document.getElementById('stage');
+  const canvas = document.getElementById('canvas'), ctx = canvas && canvas.getContext('2d');
+  const bar = document.getElementById('bar'), phase = document.getElementById('phase');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (p, a, b) => clamp((p - a) / (b - a));                    // a slice of scroll progress, as 0..1
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;     // ease in-out cubic
+  const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = rgb(a), B = rgb(b);                // blend two hex colors
+    return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+
+  // colors and fonts are read from the theme variables, so a new theme restyles the drawing too
+  const C = {};
+  const readTheme = () => { const s = getComputedStyle(root);
+    for (const n of ['bg', 'ink', 'surface', 'accent', 'accent-2', 'dark', 'font-display', 'font-mono']) C[n] = s.getPropertyValue('--' + n).trim(); };
+
+  let W, H;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+
+  // the picture is a grey "relief" image made ahead of time (see tools/relief.py): mid-grey is flat paper,
+  // darker is shadow, lighter is highlight. laid over the page with a hard-light blend, it embosses the paper.
+  const relief = new Image(); relief.src = 'europa.jpg'; relief.onload = () => still();
+  const REACH = .36;                             // how wide an area the pointer raises, as a share of the stage's shorter side
+  const RISE = .1, SINK = 2.8;                   // how quickly the paper rises under the pointer, and how many seconds it takes to sink back
+  const REST = 0, PHASES = [[0, '']];            // scroll is not used here, so there is nothing to time
+
+  // "raised" remembers how far up each part of the paper is, from 0 (flat) to 1. it is a coarse grid, stretched smooth when drawn
+  const COLS = 160; let rows, raised, mask, maskPixels, layer, last = 0;
+  const grid = document.createElement('canvas'), gridCtx = grid.getContext('2d');
+  const sheet = document.createElement('canvas'), sheetCtx = sheet.getContext('2d');   // the relief, cut down to the raised parts
+  const setup = () => { rows = Math.max(2, Math.round(COLS * H / W)); raised = new Float32Array(COLS * rows);
+    grid.width = COLS; grid.height = rows; maskPixels = gridCtx.createImageData(COLS, rows);
+    sheet.width = canvas.width; sheet.height = canvas.height; };
+
+  const ptr = { x: 0, y: 0, on: false };
+  const hint = document.getElementById('hint');
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect();
+    ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; hint.classList.add('gone'); });
+  stage.addEventListener('pointerleave', () => ptr.on = false);
+
+  // press up on the paper around one point
+  const press = (x, y, strength) => {
+    const cell = W / COLS, r = Math.min(W, H) * REACH / cell, cx = x / cell, cy = y / cell;
+    for (let j = Math.max(0, Math.floor(cy - r)); j <= Math.min(rows - 1, cy + r); j++)
+      for (let i = Math.max(0, Math.floor(cx - r)); i <= Math.min(COLS - 1, cx + r); i++) {
+        let k = 1 - Math.hypot(i - cx, j - cy) / r; if (k <= 0) continue;
+        k = k * k * (3 - 2 * k) * strength;                       // strongest in the middle, easing to nothing at the edge
+        const n = j * COLS + i; if (raised[n] < k) raised[n] += (k - raised[n]) * RISE;
+      }
+  };
+
+  function draw(p, t) {                                 // p (scroll progress) is not used in this study
+    if (sheet.width !== canvas.width || sheet.height !== canvas.height || !raised) setup();
+    const dt = clamp(t - last, 0, .05); last = t;
+    ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = C.surface; ctx.fillRect(0, 0, W, H);   // the paper
+    if (!relief.naturalWidth) return;
+
+    if (reduce) { raised.fill(1); hint.classList.add('gone'); }   // motion turned off: show the whole picture, still
+    else {
+      const sink = Math.exp(-dt / SINK * 2.3);          // everything sinks back a little each frame
+      for (let n = 0; n < raised.length; n++) raised[n] *= sink;
+      if (ptr.on) press(ptr.x, ptr.y, 1);
+      else press(W * (.5 + .34 * Math.sin(t * .21)), H * (.5 + .3 * Math.sin(t * .29 + 1)), .8);   // nobody there: a slow hand wanders on its own
+    }
+    for (let n = 0; n < raised.length; n++) maskPixels.data[n * 4 + 3] = raised[n] * 255;
+    gridCtx.putImageData(maskPixels, 0, 0);
+
+    // draw the relief to fill the stage, keep only the raised parts of it, then lay that over the paper
+    const fit = Math.max(W / relief.naturalWidth, H / relief.naturalHeight), w = relief.naturalWidth * fit, h = relief.naturalHeight * fit;
+    const k = sheet.width / W;
+    sheetCtx.setTransform(k, 0, 0, k, 0, 0); sheetCtx.globalCompositeOperation = 'source-over';
+    sheetCtx.drawImage(relief, (W - w) * (W < H ? .3 : .5), (H - h) / 2, w, h);
+    sheetCtx.globalCompositeOperation = 'destination-in'; sheetCtx.imageSmoothingQuality = 'high';
+    sheetCtx.drawImage(grid, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'hard-light'; ctx.drawImage(sheet, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+
+  function frame(now) {
+    const r = section.getBoundingClientRect();
+    if (reduce || (r.bottom > 0 && r.top < innerHeight)) {               // only redraw while the study is on screen
+      const span = r.height - innerHeight;                               // how much scrolling the study takes
+      const p = reduce ? REST : span > 0 ? clamp(-r.top / span) : 0;
+      draw(p, reduce ? 0 : now / 1000);                                  // p = scroll progress, second value = seconds
+      bar.style.width = (p * 100) + '%';
+      phase.textContent = PHASES.filter(s => p >= s[0]).pop()[1];
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  const still = () => { if (reduce) frame(0); };                         // reduced motion: one finished frame, redrawn only when needed
+  readTheme(); size(); requestAnimationFrame(frame);
+  addEventListener('resize', () => { size(); still(); });
+  document.addEventListener('themechange', () => { readTheme(); still(); });
+  if (document.fonts) document.fonts.addEventListener('loadingdone', still);
+})();
+</script>
+</body>
+</html>
