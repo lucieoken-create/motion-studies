@@ -128,23 +128,9 @@ To use your own picture, trace it with [`tools/trace.py`](tools/trace.py). See [
 
 [Open it live](https://lucieoken-create.github.io/motion-studies/still-life/) · [Code](still-life/index.html)
 
-### 11 · Press paper
-
-`Pointer`
-
-The page looks like blank paper. Move your pointer and an old engraving rises out of it in soft relief, as if pressed through from behind, then sinks back once you move on. With no pointer, a slow hand wanders across it on its own. No scroll.
-
-| Neutral | hijinx theme (default) |
-| --- | --- |
-| ![Press paper, neutral theme](previews/press-paper-neutral.gif) | ![Press paper, hijinx theme](previews/press-paper-hijinx.gif) |
-
-[Open it live](https://lucieoken-create.github.io/motion-studies/press-paper/) · [Code](press-paper/index.html)
-
-To use your own picture, make a relief image with [`tools/relief.py`](tools/relief.py) and point the study at it. Engravings, etchings and drawings work best.
-
 ## Use one in your project
 
-1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`, and press paper its `europa.jpg`).
+1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`).
 2. Restyle it by changing the variables at the top of the `<style>` block: colors, fonts and the mark on the card backs. Everything else reads from them.
 3. Swap the content. The unfold's card face lives in the `<template>` near the bottom of the page; the flip's picture is the `PHOTOS` list at the top of its script, one per theme.
 4. Retime it. Each script has a short "timing" block where every step is a slice of scroll progress from 0 to 1. The section's `height` (420vh) sets how much scrolling the whole thing takes.
@@ -194,13 +180,9 @@ Cell fill works differently: it asks one question for every cell, "what color ar
 
 Still life keeps each picture in its own file (`flowers.js`, `ship.js`): each piece is an outline, a color and the group it belongs to, such as one flower or the ship. Every frame, each piece is moved away from the middle of its group, and each group away from the middle of the picture, by amounts that grow with scroll.
 
-Press paper does its hard work ahead of time. A script reads the engraving's light and dark as height, lights that surface from one side, and saves the result as a grey image. The page keeps a coarse grid of how far each part of the paper is raised, pushes it up under the pointer and lets it sink, and uses that grid to decide how much of the grey image to blend over the paper.
-
 Corner bounce is the simplest of all: one ordinary page element with a position and a speed, turned around whenever it reaches an edge.
 
 ## Credits
-
-Press paper (11) uses *Europa*, an engraving by Johann Sadeler after Dirck Barendsz., from the Rijksmuseum and in the public domain. The idea of a surface that rises under the pointer came from a site seen on Instagram; the study is built from scratch.
 
 Still life (10) is traced from two 17th-century paintings in the Rijksmuseum, both in the public domain: Jan Davidsz. de Heem's *Still Life with Flowers in a Glass Vase*, and Willem van de Velde the Younger's *A Ship on the High Seas Caught by a Squall*, known as *The Gust*.
 
