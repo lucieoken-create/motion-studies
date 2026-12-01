@@ -132,7 +132,7 @@ To use your own picture, trace it with [`tools/trace.py`](tools/trace.py). See [
 
 `Scroll`
 
-A transition between page sections. Scrolling draws a dark curtain up over one section and lifts it off the next. Its edge is a soft curve of color, with the middle running ahead on the way in and hanging back on the way out. Two edges to switch between: a blurred hill, and a horizon with bands of color.
+A transition between page sections. Scrolling draws a dark curtain up over one section and lifts it off the next. Its edge is a soft curve of color, with the middle running ahead on the way in and hanging back on the way out. Two edges to switch between: a blurred hill, and a wide horizon that glows. It takes seven screens of scrolling, so it is hard to scroll past by accident.
 
 | Neutral | hijinx theme (default) |
 | --- | --- |
