@@ -1,28 +1,28 @@
 ---
 name: motion-studies
-description: Add a scroll-driven motion study (card unfold, card flip, stripe swell, type cascade, fluid blobs, ribbon twist, cell fill, corner bounce, line visualizer, still life, gradient curtain, section stack, card file, orbit) to a web page and restyle it to the project's brand. Use when someone asks for one of these animations by name, wants a scroll animation that reveals an image or card, or wants a moving hero background.
+description: Add a scroll-driven motion study (card flip, still life, fluid blobs, line visualizer, cell fill, type cascade, card file, orbit, corner bounce, card unfold, gradient curtain, section stack, stripe swell, ribbon twist) to a web page and restyle it to the project's brand. Use when someone asks for one of these animations by name, wants a scroll animation that reveals an image or card, or wants a moving hero background.
 ---
 
 # motion-studies
 
-Each study in this repo is one self-contained HTML file: a sticky stage inside a tall scroll section, with a small script that turns scroll progress (0 to 1) into CSS transforms. No libraries.
+Each study in this repo is a self-contained HTML page (a few also load pictures or a data file from the repo): a sticky stage inside a tall scroll section, with a small script that turns scroll progress (0 to 1) into CSS transforms. No libraries.
 
 | Study | File | What happens |
 | --- | --- | --- |
-| Card unfold | `card-unfold/index.html` | A card folded in three opens flap by flap, then grows to fill the screen |
 | Card flip | `card-flip/index.html` | A wide photo splits into four strips that flip into playing cards, then fan out |
-| Stripe swell | `stripe-swell/index.html` | A column of stripes swells and pinches, then widens to fill the screen |
-| Type cascade | `type-cascade/index.html` | A repeated word swirls inside merging liquid shapes; the pointer pushes words away |
-| Fluid blobs | `fluid-blobs/index.html` | Drifting circles melt together into thick blobs with blended colors; the pointer is a circle too |
-| Ribbon twist | `ribbon-twist/index.html` | A ribbon of color bands glides down the page, then turns over |
-| Cell fill | `cell-fill/index.html` | A fixed spreadsheet grid animates through cell colors alone; one cell follows the pointer |
-| Corner bounce | `corner-bounce/index.html` | An icon, word or image bounces around the stage, changing color at each edge; swiping nudges it |
 | Still life | `still-life/index.html` (+ `flowers.js`, `ship.js`) | A picture traced into flat outlined pieces parts into its subjects, then into pieces; the pointer leans the scene. Two pictures, switchable |
-| Gradient curtain | `gradient-curtain/index.html` | A dark curtain with a soft curved edge of color covers one section and uncovers the next on scroll; two edge styles |
-| Section stack | `section-stack/index.html` | Full-screen page sections that slide up over each other (CSS `position: sticky`); the covered one shrinks, dims and sits on a dark backdrop, so sections feel like cards being shuffled |
+| Fluid blobs | `fluid-blobs/index.html` | Drifting circles melt together into thick blobs with blended colors; the pointer is a circle too |
+| Line visualizer | `line-visualizer/index.html` | Three glowing-line presets (beams of light, swirling ribbons, a burst of sparks); scroll switches preset, the pointer is the focus |
+| Cell fill | `cell-fill/index.html` | A fixed spreadsheet grid animates through cell colors alone; one cell follows the pointer |
+| Type cascade | `type-cascade/index.html` | A repeated word swirls inside merging liquid shapes; the pointer pushes words away |
 | Card file | `card-file/index.html` | A row of cards turned side-on, laid out as flat layers so none can pass through another; the one under the pointer slides up, a click pulls it out to full size. Cards are listed in `CARDS`; pictures come from `previews/stills/` |
 | Orbit | `orbit/index.html` | A ring of pictures circles a headline; scroll turns it once, hovering a picture pauses the ring and shows its caption. Pictures are listed in `THINGS` and live in `assets/orbit/` |
-| Line visualizer | `line-visualizer/index.html` | Three glowing-line presets (beams of light, swirling ribbons, a burst of sparks); scroll switches preset, the pointer is the focus |
+| Corner bounce | `corner-bounce/index.html` | An icon, word or image bounces around the stage, changing color at each edge; swiping nudges it |
+| Card unfold | `card-unfold/index.html` | A card folded in three opens flap by flap, then grows to fill the screen |
+| Gradient curtain | `gradient-curtain/index.html` | A dark curtain with a soft curved edge of color covers one section and uncovers the next on scroll; two edge styles |
+| Section stack | `section-stack/index.html` | Full-screen page sections that slide up over each other (CSS `position: sticky`); the covered one shrinks, dims and sits on a dark backdrop, so sections feel like cards being shuffled |
+| Stripe swell | `stripe-swell/index.html` | A column of stripes swells and pinches, then widens to fill the screen |
+| Ribbon twist | `ribbon-twist/index.html` | A ribbon of color bands glides down the page, then turns over |
 
 The two card studies move DOM elements with CSS transforms and only change when the page scrolls. The other five draw on a `<canvas>`: `draw(p, t)` takes scroll progress `p` (0 to 1) and the time `t` in seconds, so they keep drifting between scrolls. Type cascade, cell fill, corner bounce and card file ignore `p`: their sections are one screen tall, and they only play and react to the pointer.
 

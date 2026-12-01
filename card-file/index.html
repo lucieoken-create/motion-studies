@@ -135,9 +135,9 @@
     for (const n of ['bg', 'ink', 'surface', 'accent', 'accent-2', 'dark', 'font-display', 'font-mono']) C[n] = s.getPropertyValue('--' + n).trim(); };
 
   // what is on the cards: a folder name and a title each. the picture is previews/stills/<folder>-<theme>.jpg
-  const CARDS = [['card-unfold', 'Card unfold'], ['card-flip', 'Card flip'], ['stripe-swell', 'Stripe swell'], ['type-cascade', 'Type cascade'],
-    ['fluid-blobs', 'Fluid blobs'], ['ribbon-twist', 'Ribbon twist'], ['cell-fill', 'Cell fill'], ['corner-bounce', 'Corner bounce'],
-    ['line-visualizer', 'Line visualizer'], ['still-life', 'Still life'], ['gradient-curtain', 'Gradient curtain'], ['section-stack', 'Section stack']];
+  const CARDS = [['card-flip', 'Card flip'], ['still-life', 'Still life'], ['fluid-blobs', 'Fluid blobs'], ['line-visualizer', 'Line visualizer'],
+    ['cell-fill', 'Cell fill'], ['type-cascade', 'Type cascade'], ['corner-bounce', 'Corner bounce'], ['card-unfold', 'Card unfold'],
+    ['gradient-curtain', 'Gradient curtain'], ['section-stack', 'Section stack'], ['stripe-swell', 'Stripe swell'], ['ribbon-twist', 'Ribbon twist']];
   const TURN = 56;                               // how far the cards are turned away from you, in degrees
   const LIFT = .46;                              // how far a card lifts out as the pointer passes, as a share of its height
   const EASE = .1;                               // how quickly cards follow: lower = slower and more syrupy
@@ -147,7 +147,7 @@
   const theme = () => root.dataset.theme === 'neutral' ? 'neutral' : 'hijinx';
   const cards = CARDS.map(([slug, name], i) => {
     const el = document.createElement('button'); el.className = 'card'; el.setAttribute('aria-label', name);
-    el.innerHTML = `<img alt="" src="../previews/stills/${slug}-${theme()}.jpg"><span>${String(i + 1).padStart(2, '0')} · ${name}</span>`;
+    el.innerHTML = `<img alt="" src="../previews/stills/${slug}-${theme()}.jpg"><span>${String(i + (i > 5 ? 3 : 1)).padStart(2, '0')} · ${name}</span>`;
     file.appendChild(el);
     return { el, slug, name, lift: 0, x: 0, y: 0, z: 0, turn: TURN, size: 1, fade: 1, placed: false };
   });
