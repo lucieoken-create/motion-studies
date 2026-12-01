@@ -43,32 +43,28 @@
 
   /* ---------- the study ---------- */
   .study { position: relative; height: 420vh; }             /* scroll length: taller = slower */
-  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--surface); }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--dark); }
   .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
   .meter { position: absolute; right: 32px; bottom: 32px; display: flex; gap: 16px; align-items: center; background: var(--bg); padding: 8px 12px; border: 1px solid var(--border-strong); }
   .meter .bar { width: 120px; height: 1px; background: var(--border-strong); position: relative; }
   .meter .bar i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--ink); width: 0; }
-  /* the whole effect is the "sticky" rule on .sheet: each card stops near the top of the screen, a step lower than the one before, and the next slides over it */
-  .study { height: auto; background: var(--surface); padding: 12vh 0 30vh; }
+  /* the stacking is the "sticky" rule: each section stops at the top of the screen and the next slides over it */
+  .study { height: auto; background: var(--dark); }
   .stage { position: static; height: auto; overflow: visible; background: none; }
   .meter { display: none; }
-  .sheet { --step: 40px; position: sticky; top: calc(9vh + var(--i) * var(--step)); box-sizing: border-box; width: min(1040px, 100vw - 48px); height: min(74vh, 100vh - 9vh - 200px); margin: 0 auto 64vh;
-    display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 44px 48px 36px; color: var(--ink);
-    border: 2px solid var(--dark);                           /* an edge on every side, so each section reads as its own card */
-    background: var(--bg) repeating-linear-gradient(to bottom, transparent 0 35px, var(--border) 35px 36px);   /* ruled lines */ }
-  .rest { height: 60vh; }                                    /* empty room after the last card, so the finished pile holds still for a while before it scrolls away */
-  .sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 2px; background: var(--ink); opacity: .55; }   /* the heavier rule under the heading line */
-  .tab { position: absolute; bottom: 100%; left: calc(28px + var(--i) * 168px); height: 30px; display: grid; align-items: center; padding: 0 16px; margin-bottom: -2px;
-    font: 400 11px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dark); border: 2px solid var(--dark); border-bottom-color: transparent; }
-  .sheet:nth-child(1) .tab { background: var(--accent); } .sheet:nth-child(2) .tab { background: var(--bg); }
-  .sheet:nth-child(3) .tab { background: var(--accent-2); } .sheet:nth-child(4) .tab { background: var(--surface); }
-  .sheet .num { font: 400 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .sheet h2 { font: 500 clamp(32px, 4.6vw, 64px)/1.04 var(--font-display); letter-spacing: -.025em; margin: 14px 0 18px; }
-  .sheet p { font-size: 19px; line-height: 36px; margin: 0; max-width: 32ch; }
-  .sheet img { display: block; width: 100%; height: 100%; max-height: 46vh; object-fit: cover; border: 2px solid var(--dark); box-shadow: 8px 8px 0 var(--dark); }
-  @media (max-width: 760px) { .sheet { --step: 34px; grid-template-columns: 1fr; align-content: center; gap: 20px; padding: 40px 22px 22px; }
-    .tab { left: calc(14px + var(--i) * 74px); padding: 0 9px; } .sheet img { max-height: 24vh; } .sheet p { font-size: 17px; } }
+  .sheet { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px;
+    padding: 0 max(32px, calc((100vw - 1136px) / 2)); transform-origin: 50% 0; will-change: transform; }
+  .sheet .num { font: 400 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+  .sheet h2 { font: 500 clamp(40px, 6vw, 88px)/1 var(--font-display); letter-spacing: -.025em; margin: 16px 0 20px; }
+  .sheet p { font-size: 20px; line-height: 1.5; margin: 0; max-width: 32ch; }
+  .sheet img { display: block; width: 100%; height: min(70vh, 640px); object-fit: cover; }
+  .sheet .shade { position: absolute; inset: 0; background: var(--dark); opacity: 0; pointer-events: none; }
+  .s1 { background: var(--bg); color: var(--ink); } .s2 { background: var(--ink); color: var(--bg); }
+  .s3 { background: var(--accent); color: var(--dark); } .s4 { background: var(--surface); color: var(--ink); }
+  .s2 img, .s4 img { order: -1; }                             /* alternate which side the picture is on */
+  [data-theme="neutral"] .s2 { background: var(--muted); }    /* in neutral the ink is nearly the backdrop's black, so this section takes the mid grey to keep its edges */
+  @media (max-width: 760px) { .sheet { grid-template-columns: 1fr; align-content: center; gap: 24px; padding: 0 24px; } .sheet img { height: 34vh; order: -1; } }
 
   .foot { display: flex; justify-content: space-between; padding: 24px 0 48px; border-top: 1px solid var(--border); margin-top: 96px; }
   .foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--border-strong); }
@@ -85,18 +81,17 @@
     </header>
     <section class="intro">
       <div class="meta"><span class="eyebrow">Motion study · section stack</span><span class="tag">Scroll</span></div>
-      <h1>Index cards in a section stack</h1>
-      <p class="lead">Each section of the page is an index card. As you scroll, the next card slides up and lands on the pile, a little lower than the last, so every tab stays in view.</p>
+      <h1>Sections that stack like cards</h1>
+      <p class="lead">Each full-screen section slides up over the one before. As it is covered, the old section drops back: it shrinks, dims and shows the dark behind it, like a card going to the bottom of the pile. Scroll back up and it comes forward again.</p>
     </section>
   </div>
 
   <section class="study" id="study">
     <div class="stage" id="stage">
-      <article class="sheet" style="--i:0"><span class="tab">Water</span><div><span class="num">Card 01</span><h2>Last light on the river</h2><p>The city goes quiet about ten minutes before the sun does. Stay for both.</p></div><img alt="Sunset over dark water with a skyline" src="../assets/orbit/sunset-water.jpg"></article>
-      <article class="sheet" style="--i:1"><span class="tab">Stone</span><div><span class="num">Card 02</span><h2>Spires, still going up</h2><p>Begun long before anyone now working on it was born. Nobody seems to mind.</p></div><img alt="Cathedral spires against a cloudy sky" src="../assets/orbit/spires.jpg"></article>
-      <article class="sheet" style="--i:2"><span class="tab">Paper</span><div><span class="num">Card 03</span><h2>A ceiling worth the sore neck</h2><p>Three floors of books, and everyone in the room is looking straight up.</p></div><img alt="A painted and gilded library ceiling" src="../assets/orbit/library-ceiling.jpg"></article>
-      <article class="sheet" style="--i:3"><span class="tab">Air</span><div><span class="num">Card 04</span><h2>An open valley</h2><p>One river, no fences, and weather you can watch arriving from an hour away.</p></div><img alt="A wide green valley with a winding river" src="../assets/orbit/open-valley.jpg"></article>
-      <div class="rest" aria-hidden="true"></div>
+      <article class="sheet s1"><div><span class="num">01 · Water</span><h2>Last light on the river</h2><p>The city goes quiet about ten minutes before the sun does. Stay for both.</p></div><img alt="Sunset over dark water with a skyline" src="../assets/stack/water.jpg"><div class="shade"></div></article>
+      <article class="sheet s2"><div><span class="num">02 · Stone</span><h2>Spires, still going up</h2><p>Begun long before anyone now working on it was born. Nobody seems to mind.</p></div><img alt="Cathedral spires against a cloudy sky" src="../assets/stack/stone.jpg"><div class="shade"></div></article>
+      <article class="sheet s3"><div><span class="num">03 · Iron</span><h2>A lighthouse under a bridge</h2><p>Small, red, and long since outshone by the thing built over its head.</p></div><img alt="A small red lighthouse beneath a large bridge" src="../assets/stack/iron.jpg"><div class="shade"></div></article>
+      <article class="sheet s4"><div><span class="num">04 · Air</span><h2>An open valley</h2><p>One river, no fences, and weather you can watch arriving from an hour away.</p></div><img alt="A wide green valley with a winding river" src="../assets/stack/air.jpg"><div class="shade"></div></article>
       <div class="meter" aria-hidden="true"><span class="label" id="phase"></span><span class="bar"><i id="bar"></i></span></div>
     </div>
   </section>
@@ -144,11 +139,23 @@
   const readTheme = () => { const s = getComputedStyle(root);
     for (const n of ['bg', 'ink', 'surface', 'accent', 'accent-2', 'dark', 'font-display', 'font-mono']) C[n] = s.getPropertyValue('--' + n).trim(); };
 
-  // there is no motion code in this study: the stylesheet does all of it, with position: sticky.
-  // to change the pile, edit the cards in the page and the --step (how far each card sits below the last).
+  // the stacking itself is done by the stylesheet (position: sticky). this script makes the section that is
+  // being covered drop back, which is what makes the sections feel like cards and not just a long page.
+  const sheets = [...document.querySelectorAll('.sheet')];
+  const BACK = .1;                               // how much a covered section shrinks. 0 = not at all
+  const DROP = 28;                               // how far down it sits, in pixels, so the dark shows above it
+  const DIM = .5;                                // how much it darkens
   const REST = 0, PHASES = [[0, '']];
   const size = () => {};
-  function draw(p, t) {}
+  function draw(p, t) {
+    const at = p * (sheets.length - 1);                 // which section is arriving, as a running number: 1.5 = halfway through the second
+    sheets.forEach((sheet, i) => {
+      const covered = reduce ? 0 : clamp(at - i);       // 0 = this section is on top, 1 = the next has fully covered it
+      const back = ease(clamp(covered * 1.6));          // it drops back early, while there is still plenty of it to see
+      sheet.style.transform = `translateY(${DROP * back}px) scale(${1 - BACK * back})`;
+      sheet.querySelector('.shade').style.opacity = DIM * back;
+    });
+  }
 
 
   function frame(now) {
