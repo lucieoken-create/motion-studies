@@ -152,6 +152,18 @@ Each page section slides up and lands on top of the last, so scrolling feels lik
 
 [Open it live](https://lucieoken-create.github.io/motion-studies/section-stack/) · [Code](section-stack/index.html)
 
+### 13 · Card file
+
+`Pointer`
+
+Cards stand in a row like a file drawer seen from the side. Run your pointer along them and each lifts out as you pass; click one to pull it out and look, and again to put it back. It works from the keyboard too: tab to a card, press Enter. The cards here are the studies in this collection, so it doubles as an index. No scroll.
+
+| Neutral | hijinx theme (default) |
+| --- | --- |
+| ![Card file, neutral theme](previews/card-file-neutral.gif) | ![Card file, hijinx theme](previews/card-file-hijinx.gif) |
+
+[Open it live](https://lucieoken-create.github.io/motion-studies/card-file/) · [Code](card-file/index.html)
+
 ## Use one in your project
 
 1. Copy the study's `index.html` (and any image it points to in `assets/`; still life also needs its picture files, `flowers.js` and `ship.js`).
@@ -208,7 +220,7 @@ Corner bounce is the simplest of all: one ordinary page element with a position 
 
 ## Credits
 
-Gradient curtain (11) and section stack (12) are takes on common section-transition patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
+Gradient curtain (11), section stack (12) and card file (13) are takes on common web patterns, prompted by previews from [Annnimate](https://annnimate.com). Both are built from scratch.
 
 Still life (10) is traced from two 17th-century paintings in the Rijksmuseum, both in the public domain: Jan Davidsz. de Heem's *Still Life with Flowers in a Glass Vase*, and Willem van de Velde the Younger's *A Ship on the High Seas Caught by a Squall*, known as *The Gust*.
 
