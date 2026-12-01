@@ -52,9 +52,9 @@
   /* this study does not use scroll: it is one screen tall */
   .study { height: 100vh; }
   .meter { display: none; }
-  .stage { perspective: 1800px; perspective-origin: 40% 40%; cursor: pointer; }
-  .file { position: absolute; inset: 0; transform-style: preserve-3d; }
-  .card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); padding: 0; border: 2px solid var(--bg); background: var(--ink); cursor: pointer; transform-origin: 0 50%; will-change: transform; box-shadow: 10px 10px 0 rgba(0,0,0,.35); }
+  .stage { cursor: pointer; }
+  .file { position: absolute; inset: 0; }
+  .card { position: absolute; left: 0; top: 0; width: var(--cw); height: var(--ch); padding: 0; border: 2px solid var(--bg); background: var(--ink); cursor: pointer; transform-origin: 0 0; will-change: transform; }
   .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .card span { position: absolute; left: 0; bottom: 0; font: 400 10px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dark); background: var(--bg); padding: 5px 7px; white-space: nowrap; }
   .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -79,7 +79,7 @@
     <section class="intro">
       <div class="meta"><span class="eyebrow">Motion study · card file</span><span class="tag pointer">Pointer</span></div>
       <h1>Flip through the file</h1>
-      <p class="lead">Cards stand in a row like a file drawer seen from the side. Run your pointer along them and each lifts out as you pass. Click one to pull it out and look. The cards here are the studies in this collection.</p>
+      <p class="lead">Cards stand in a row like a file drawer seen from the side. The one under your pointer slides up out of the row. Click it to pull it out and look. The cards here are the studies in this collection.</p>
     </section>
   </div>
 
@@ -140,7 +140,7 @@
     ['line-visualizer', 'Line visualizer'], ['still-life', 'Still life'], ['gradient-curtain', 'Gradient curtain'], ['section-stack', 'Section stack']];
   const TURN = 56;                               // how far the cards are turned away from you, in degrees
   const LIFT = .46;                              // how far a card lifts out as the pointer passes, as a share of its height
-  const EASE = .13;                              // how quickly cards follow: lower = slower and more syrupy
+  const EASE = .1;                               // how quickly cards follow: lower = slower and more syrupy
   const REST = 0, PHASES = [[0, '']];            // scroll is not used here, so there is nothing to time
 
   const file = document.getElementById('file'), info = document.getElementById('info');
@@ -181,21 +181,21 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') show(-1); });
 
   function draw(p, t) {                                 // p (scroll progress) is not used in this study
-    const n = cards.length, step = Math.min(W * .072, 100), deep = step * .8;      // each card sits this far along and this far back from the one before
-    const x0 = W * .5 - step * (n - 1) * .46 - cw * .2, y0 = H * .58 - ch / 2;
-    const big = Math.min(W * .78 / cw, H * .58 / ch);
+    // the row is laid out by hand, not in real 3D: each card further along is a little smaller and a little closer to
+    // the last, which reads as distance. because the cards are flat layers stacked in order, one can never pass
+    // through another. a lifted card simply slides up from between its neighbors, like a card pulled from a file.
+    const n = cards.length, far = i => 1 / (1 + i * .055);            // how much smaller the card at place i is
+    const step = Math.min(W * .078, 104); let x = W * .5 - step * 4.1 - cw * .12;
+    const y0 = H * .6, big = Math.min(W * .78 / cw, H * .58 / ch);
     cards.forEach((c, i) => {
-      // where this card wants to be
-      const near = hover < 0 || open >= 0 ? 0 : Math.exp(-Math.pow(i - hover, 2) / 1.1);   // 1 on the card under the pointer, falling off over its neighbors
-      // a lifted card turns a little toward you. turning alone would swing it through the cards beside it,
-      // so it also comes forward by enough to clear them
-      let to = { x: x0 + i * step, y: y0 - near * ch * LIFT, z: -i * deep + near * step * 1.5, turn: TURN - near * 14, size: 1, fade: open >= 0 ? .3 : 1 };
-      if (i === open) to = { x: W / 2 - cw * big / 2, y: H * .45 - ch * big / 2 + ch * (big - 1) / 2, z: 260, turn: 0, size: big, fade: 1 };
-      // ease toward it
-      const k = reduce || !c.placed ? 1 : EASE; c.placed = true;
+      const s = far(i), lifted = i === hover && open < 0 ? 1 : 0;       // only the card the pointer is on lifts
+      let to = { x, y: y0 - ch * s * (.5 + lifted * LIFT), turn: TURN - lifted * 12, size: s, fade: open >= 0 ? .3 : 1 };
+      if (i === open) to = { x: W / 2 - cw * big / 2, y: H * .45 - ch * big / 2, turn: 0, size: big, fade: 1 };
+      x += step * s;
+      const k = reduce || !c.placed ? 1 : EASE; c.placed = true;      // ease toward it
       for (const key in to) c[key] += (to[key] - c[key]) * k;
-      c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, ${c.z}px) rotateY(${c.turn}deg) scale(${c.size})`;
-      c.el.style.opacity = c.fade;
+      c.el.style.transform = `translate(${c.x}px, ${c.y}px) perspective(1700px) rotateY(${c.turn}deg) scale(${c.size})`;
+      c.el.style.opacity = c.fade; c.el.style.zIndex = i === open ? 100 : i;
     });
   }
 

@@ -144,7 +144,7 @@ A transition between page sections. Scrolling draws a dark curtain up over one s
 
 `Scroll`
 
-Each page section slides up and lands on top of the last, so scrolling feels like dealing index cards onto a pile. The card underneath shrinks back and dims a little as it is covered. The stacking itself is one line of CSS; the script only adds the shrink.
+Each section of the page is an index card, with a border on every edge, ruled lines and a tab. As you scroll, the next card slides up and lands on the pile a step lower than the last, so every tab stays in view. There is no motion code at all: the stylesheet does it with `position: sticky`.
 
 | Neutral | hijinx theme (default) |
 | --- | --- |
@@ -156,7 +156,7 @@ Each page section slides up and lands on top of the last, so scrolling feels lik
 
 `Pointer`
 
-Cards stand in a row like a file drawer seen from the side. Run your pointer along them and each lifts out as you pass; click one to pull it out and look, and again to put it back. It works from the keyboard too: tab to a card, press Enter. The cards here are the studies in this collection, so it doubles as an index. No scroll.
+Cards stand in a row like a file drawer seen from the side. The one under your pointer slides up out of the row and turns a little toward you; click it to pull it out and look, and again to put it back. It works from the keyboard too: tab to a card, press Enter. The cards here are the studies in this collection, so it doubles as an index. No scroll.
 
 | Neutral | hijinx theme (default) |
 | --- | --- |
@@ -168,7 +168,7 @@ Cards stand in a row like a file drawer seen from the side. Run your pointer alo
 
 `Scroll` `Pointer`
 
-Ten pictures circle a headline, drifting slowly on their own. Scrolling turns the ring exactly once around, then the page moves on. Rest your pointer on a picture and the ring holds still while that one steps forward and its caption appears in the middle.
+Ten things circle a headline, a mix of photos and small drawn icons, drifting slowly on their own. Scrolling speeds the ring up until it has turned once around, then it settles back to its drift. Rest your pointer on one and the ring holds still while it steps forward and its caption appears in the middle.
 
 | Neutral | hijinx theme (default) |
 | --- | --- |

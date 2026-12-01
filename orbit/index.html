@@ -56,6 +56,7 @@
   .tile { position: absolute; left: 0; top: 0; width: var(--tile); height: var(--tile); padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; }
   .tile img { display: block; width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--dark); box-shadow: 6px 6px 0 var(--dark); background: var(--surface); }
   .tile.art img { object-fit: contain; border: 0; box-shadow: none; background: none; }
+  .tile svg { display: block; width: 100%; height: 100%; color: var(--ink); }
   .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
   .foot { display: flex; justify-content: space-between; padding: 24px 0 48px; border-top: 1px solid var(--border); margin-top: 96px; }
@@ -130,19 +131,22 @@
     for (const n of ['bg', 'ink', 'surface', 'accent', 'accent-2', 'dark', 'font-display', 'font-mono']) C[n] = s.getPropertyValue('--' + n).trim(); };
 
   // what circles the headline: a picture and a caption each. "art" marks a cut-out drawing, shown without a frame
-  const THINGS = [['red-room.jpg', 'A bowl in a red room'], ['lighthouse.jpg', 'Lighthouse under a bridge'], ['../disco-ball-ascii.webp', 'Disco ball, in type', 'art'],
-    ['library-ceiling.jpg', 'A library ceiling'], ['open-valley.jpg', 'An open valley'], ['spires.jpg', 'Spires, still going up'],
-    ['../marble-bust.webp', 'Marble bust, in purple'], ['poster-wall.jpg', 'A wall of posters'], ['far-mountain.jpg', 'A mountain, far off'], ['sunset-water.jpg', 'Last light on the water']];
+  // a picture is a file in assets/orbit. an icon is a small drawing written right here, so it takes the theme's colors.
+  const GLOBE = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="44"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50h88M12 28h76M12 72h76"/></svg>';
+  const SPARK = '<svg viewBox="0 0 100 100"><path d="M50 4 62 38 96 50 62 62 50 96 38 62 4 50 38 38Z" fill="var(--accent)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
+  const THINGS = [['red-room.jpg', 'A bowl in a red room'], [GLOBE, 'A globe, in wire', 'art'], ['lighthouse.jpg', 'Lighthouse under a bridge'],
+    ['../disco-ball-ascii.webp', 'Disco ball, in type', 'art'], ['library-ceiling.jpg', 'A library ceiling'], ['open-valley.jpg', 'An open valley'],
+    [SPARK, 'A spark', 'art'], ['spires.jpg', 'Spires, still going up'], ['../marble-bust.webp', 'Marble bust, in purple'], ['poster-wall.jpg', 'A wall of posters']];
   const DRIFT = .05;                             // how fast the ring turns on its own, in turns per ten seconds or so
   const REST = 0;                                // the still frame shown when motion is turned off
   const PHASES = [[0, 'Turning'], [.98, 'Once around']];
   const IDLE = 'Ten things, slowly turning';
 
   const ring = document.getElementById('ring'), note = document.getElementById('hubNote');
-  let hover = -1, hold = 0, drift = 0, last = 0, W, H;
+  let hover = -1, hold = 0, drift = 0, turned = 0, last = 0, W, H;
   const tiles = THINGS.map(([src, label, kind], i) => {
     const el = document.createElement('button'); el.className = 'tile' + (kind ? ' ' + kind : ''); el.setAttribute('aria-label', label);
-    el.innerHTML = `<img alt="" src="../assets/orbit/${src}">`; ring.appendChild(el);
+    el.innerHTML = src[0] === '<' ? src : `<img alt="" src="../assets/orbit/${src}">`; ring.appendChild(el);
     const on = () => { hover = i; note.textContent = label; }, off = () => { if (hover === i) { hover = -1; note.textContent = IDLE; } };
     el.addEventListener('pointerenter', on); el.addEventListener('focus', on); el.addEventListener('pointerleave', off); el.addEventListener('blur', off);
     return { el, grow: 0 };
@@ -154,7 +158,10 @@
     const dt = clamp(t - last, 0, .05); last = t;
     hold += ((hover >= 0 ? 1 : 0) - hold) * .1;         // ease the drift to a stop while a picture is being looked at
     drift += dt * DRIFT * (1 - hold);
-    const spin = (drift + p) * Math.PI * 2;             // the ring's own drift, plus exactly one turn across the whole scroll
+    // scrolling arrives in jumps, a notch of the wheel at a time. following it directly makes the pictures jump too,
+    // so the ring chases the scroll position instead: it speeds up, catches up, and settles back to its drift
+    turned += (p - turned) * (reduce ? 1 : .045);
+    const spin = (drift + turned) * Math.PI * 2;        // the ring's own drift, plus exactly one turn across the whole scroll
     const tile = parseFloat(getComputedStyle(stage).getPropertyValue('--tile'));
     const rx = Math.min(W * .5 - tile * .7, H * .62), ry = Math.min(H * .5 - tile * .75, rx);   // an oval on a wide screen, tighter on a phone
     tiles.forEach((it, i) => {
